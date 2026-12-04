@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DailyScrollWatch - TikTok sign-in</title>
+<style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:680px;margin:48px auto;padding:0 20px;line-height:1.6;color:#111}</style></head>
+<body><p id="m">Finishing TikTok sign-in ...</p>
+<script>
+// Passes the sign-in result on to the owner's own tool, which runs on the owner's home network only.
+try {
+  const q = new URLSearchParams(location.search), s = JSON.parse(atob(q.get('state').replace(/-/g, '+').replace(/_/g, '/')));
+  const o = new URL(s.o), h = o.hostname;
+  const home = h === 'localhost' || /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|127\.)/.test(h);
+  const own = o.protocol === 'https:' && h === 'axelanders.tail1c83c0.ts.net';   // the owner's private Tailscale address
+  if (!own && (o.protocol !== 'http:' || !home)) throw new Error('not a home address');
+  location.replace(o.origin + '/tiktok/callback' + location.search);
+} catch (e) { document.getElementById('m').textContent = 'This page only completes the owner\'s own TikTok sign-in.'; }
+</script></body></html>
